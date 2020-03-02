@@ -37,6 +37,8 @@ D8 (GPI15) has a 10K resistor connected between the pin and ground (0V) acting a
 
 I designed the dimmer to use the minimum quantity of components so that size and manufacture complexity / effort is minimised. Using internal pull-up / pull-down resistors to bias inputs is used throughout, hence the following design decisions were made:
 
+I2C interface is implemented within the ESP8266 on pins D1 & D2 hence these were used for this purpose.
+
 Rotary encoders need to detect signal change with minimum noise and slew (time taken for voltage level to change influencing latency of signal detection). This is best achieved by using normally high, active low input signals hence GPI inputs without special requirements were used for rotary encoder detection. Encoders require two pins each (clock and data) and the design allows for two encoders, hence 4 GPI pins. D3, D5, D6 & D7 were chosen.
 
 Push buttons switches (built into rotary encoders) would ideally be configured normally high, active low. 
@@ -48,3 +50,7 @@ D4 may be used as an active low GPI but has the (rather bright blue) LED connect
 The only remaining GPI pins are D0 (which has to be used active high unless external resistor is added) and D8. Given the earlier design decision to avoid external components I decided to configure both push button switches to operate active high, i.e. apply supply voltage to trigger input. D0 can be configured with internal weak pull-down and D8 has external strong pull-down resistor on the board.
 
 When physically positioning the rotary encoders on the panel I found they sat slightly wider apart than the width of a WEMOS Mini device hence built the prototype device with the WEMOS located between the encoders. I then tried to use the GPI pins on the corresponding side of the WEMOS as the encoder. I used D6, D7 & D8 from the left side of the WEMOS Mini for encoder 1. I used D0, D3 & D5 for encoder 2. (Only D3 is actually on the right side but other design constraints described above dictated use of these pins.)
+
+The controller requires accurate timing for detection of zero crossover (input) and control of SSR (output) hence I avoided interfacing with any GPI that have external conditioning. I chose the GPI arbitrary from the remaining pins, requiring one input and two outputs with just three unused, unconditioned pins.
+
+For test purpose, a button was added to the controller, configured to toggle all lights on / off. D3 has pull-up resistor so makes sense to use for this button.
